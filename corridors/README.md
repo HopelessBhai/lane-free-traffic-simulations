@@ -37,3 +37,5 @@ Each case writes selected geometry, fitted parameters, diagnostics, trajectory r
 | Songdo C | 0.236 | 0.070 |
 
 The runner checks each case against its archived KS values. Slide 9 uses car desired-speed estimates of 8.23–8.88 m/s in Athens and 9.83–14.23 m/s in Songdo.
+
+The derived Athens paths preserve the pNEUMA data terms. The Songdo paths and observed distributions derive from the Fonod et al. data under CC BY 4.0. The slide views subsample, project or aggregate the observed tracks. [pNEUMA data terms](https://zenodo.org/records/10491409) · [Songdo data terms](https://zenodo.org/records/17924857)

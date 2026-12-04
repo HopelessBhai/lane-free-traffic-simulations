@@ -1,6 +1,6 @@
 """Approved case: route the front-corner lateral edge signal through R.
 
-Run: uv run python experiments/traffic_edge_in_response.py
+Run: uv run --locked python reproduce.py run turning
 Defaults match the reviewed 60 s / 30% additional-turner experiment.
 Uses the permanent single-branch formulation in traffic_full.py.
 """
@@ -31,7 +31,7 @@ def main():
     parser.add_argument("--turn-veh-frac", type=float, default=0.3)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--out", type=Path,
-                        default=Path("experiments/traffic_edge_in_response_tf0.3_60s.png"))
+                        default=Path("results/turning/traffic_edge_in_response_tf0.3_60s.png"))
     options = parser.parse_args()
     if options.out.suffix != ".png":
         parser.error("--out must end in .png")

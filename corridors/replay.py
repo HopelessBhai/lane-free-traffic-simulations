@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 from pathlib import Path
 import subprocess
 import sys
@@ -23,7 +24,28 @@ def main():
     windows = json.loads((ROOT / "corridors/windows.json").read_text())
     out = ROOT / "results/corridors"
     reference = pd.read_csv(ROOT / "reference/corridors/summary.csv").set_index("case")
-    for case in [args.case] if args.case else CASES:
+    cases = [args.case] if args.case else CASES
+    manifest = (ROOT / "corridors/input-sha256.txt").read_text().splitlines()
+    required = []
+    for case in cases:
+        city, site = case.split("_")
+        if city == "pneuma":
+            required.append(args.data / f"pNeuma_{site}.csv")
+        elif args.reselect:
+            required.extend(
+                args.data / line.split()[1] for line in manifest if f"_{site}/" in line
+            )
+        else:
+            session = windows[case]["session"]
+            required.append(
+                args.data / "Songdo" / session.rsplit("_", 1)[0] / (session + ".csv")
+            )
+    missing = [str(path) for path in required if not path.is_file()]
+    if missing:
+        parser.error(
+            "Missing raw inputs (see corridors/README.md): " + ", ".join(missing)
+        )
+    for case in cases:
         window = None if args.reselect else windows[case]
         city, site = case.split("_")
         flags = ["--seeds", "42", "--out", str(out / case)]
@@ -45,7 +67,7 @@ def main():
         for metric in ("speed", "gap"):
             expected = reference.loc[case, f"ks_{metric}"]
             actual = table.loc[metric, "ks"]
-            if abs(expected - actual) > 0.00011:
+            if not math.isclose(expected, actual, abs_tol=0.00011):
                 raise ValueError(
                     f"{case} {metric} KS {actual} differs from reference {expected}"
                 )
