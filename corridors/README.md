@@ -1,6 +1,6 @@
 # Fitting and replaying six observed corridors
 
-Slides 6–9 use three Athens midblocks (cars and motorcycles) and three Songdo exit legs (cars and heavy vehicles). Each case uses its published 180 s window, estimates class parameters from that window, then replays its observed arrivals with seed 42. The speed and gap comparisons measure in-sample fit.
+Slides 7–11 use three Athens midblocks (cars and motorcycles) and three Songdo exit legs (cars and heavy vehicles). Each case uses its published 180 s window, estimates class parameters from that window, then replays its observed arrivals with seed 42. The speed and gap comparisons measure in-sample fit.
 
 ## Raw data
 
@@ -25,7 +25,7 @@ uv run --locked python reproduce.py run corridors --data datasets
 
 The default replay uses the published geometry and time limits in [windows.json](windows.json) and refits parameters from raw tracks. Add `--reselect` to repeat the original spatial and temporal search. Use `--data` for an alternative data root. Case names are `pneuma_1` through `pneuma_3` and `songdo_A` through `songdo_C`. The launcher selects the historical IAM. [Athens driver](compare_pneuma.py) · [Songdo driver](compare_songdo.py) · [Metrics](metrics.py)
 
-Each case writes selected geometry, fitted parameters, diagnostics, trajectory recording, plots and metric tables to `results/corridors/<case>/`. The full run also writes the cross-site parameter comparison and prepares the plot inputs for slides 1 and 7–9. The descriptive gap metric uses longitudinal centre-to-centre distances. Fitting uses positive same-lane bumper gaps and class-specific length estimates.
+Each case writes selected geometry, fitted parameters, diagnostics, trajectory recording, plots and metric tables to `results/corridors/<case>/`. The full run also writes the cross-site parameter comparison and prepares the plot inputs for slides 1 and 8–11. The descriptive gap metric uses longitudinal centre-to-centre distances. Fitting uses positive same-lane bumper gaps and class-specific length estimates.
 
 | Window | Speed KS | Centre-gap KS |
 |---|---:|---:|
@@ -36,6 +36,6 @@ Each case writes selected geometry, fitted parameters, diagnostics, trajectory r
 | Songdo B | 0.246 | 0.093 |
 | Songdo C | 0.236 | 0.070 |
 
-The runner checks each case against its archived KS values. Slide 9 uses car desired-speed estimates of 8.23–8.88 m/s in Athens and 9.83–14.23 m/s in Songdo.
+The runner checks each case against its archived KS values. Slide 9 uses car desired-speed estimates of 8.23–8.88 m/s in Athens and 9.83–14.23 m/s in Songdo. The mean fitted minimum bumper gaps across the three corridors are 1.10 m and 2.03 m, respectively. Slide 11 pairs observed and replayed mean car speed with all-class longitudinal spacing from each case’s metrics table.
 
 The derived Athens paths preserve the pNEUMA data terms. The Songdo paths and observed distributions derive from the Fonod et al. data under CC BY 4.0. The slide views subsample, project or aggregate the observed tracks. [pNEUMA data terms](https://zenodo.org/records/10491409) · [Songdo data terms](https://zenodo.org/records/17924857)

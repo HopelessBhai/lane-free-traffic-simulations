@@ -48,7 +48,7 @@ def main():
     )
     s = studies.add_parser("sensitivity")
     s.add_argument("--workers", type=int, default=1)
-    s.add_argument("--parameter", choices=["v0", "s0", "a", "b"])
+    s.add_argument("--parameter", choices=["v0", "T", "s0", "a", "b"])
     s.add_argument(
         "--one", action="store_true", help="one full baseline run at demand 1.2, seed 1"
     )

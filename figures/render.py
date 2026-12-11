@@ -20,6 +20,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     for plot in (
         "comparisons",
+        "corridor_contrast",
         "sensitivity_and_recovery",
         "collision_counts",
         "geometry",

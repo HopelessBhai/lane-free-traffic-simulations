@@ -1,6 +1,6 @@
 # Finite-platoon stability
 
-Slides 14–18 use a prescribed 5 m/s leader, active road edges and externally fixed lateral positions. The reacting follower’s lateral projection overlaps its leader, its bumper gap exceeds 2 m, and the acceleration limits stay inactive. The runner compares the full nonlinear longitudinal force with its local linearization. [Experiment and checks](run.py)
+Slides 16–24 use a prescribed 5 m/s leader, active road edges and externally fixed lateral positions. The reacting follower’s lateral projection overlaps its leader, its bumper gap exceeds 2 m, and the acceleration limits stay inactive. The runner compares the full nonlinear longitudinal force with its local linearization. [Experiment and checks](run.py)
 
 ```sh
 uv run --locked python reproduce.py run platoon --smoke

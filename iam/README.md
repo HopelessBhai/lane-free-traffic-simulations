@@ -4,7 +4,7 @@ The road stores each vehicle’s longitudinal position, lateral position and two
 
 - [config.py](core/config.py) defines vehicle parameters and the lane-free baseline.
 - [road.py](core/road.py) selects interactions, assembles longitudinal and lateral acceleration, advances the fleet and handles arrivals.
-- [numpy_forces.py](models/numpy_forces.py) implements free acceleration, leader interaction, lateral response and boundary forces. Slide 5 shows how these terms enter the model.
+- [numpy_forces.py](models/numpy_forces.py) implements free acceleration, leader interaction, lateral response and boundary forces. Slide 6 shows how these terms enter the model.
 - [scenario.py](scenario.py) and [recording.py](recording.py) construct and record a straight-road run.
 
 From the repository root, run a five-second fixed-seed example:

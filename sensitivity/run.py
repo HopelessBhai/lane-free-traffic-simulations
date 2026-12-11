@@ -9,7 +9,13 @@ import pandas as pd
 from .v0_sweep import run_case
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDIES = {"v0": ["car", "bike"], "s0": ["car"], "a": ["car", "bike"], "b": ["bike"]}
+STUDIES = {
+    "v0": ["car", "bike"],
+    "T": ["car"],
+    "s0": ["car"],
+    "a": ["car", "bike"],
+    "b": ["bike"],
+}
 
 
 def tasks(one, selected=None):

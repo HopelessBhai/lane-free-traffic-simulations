@@ -148,25 +148,30 @@ df = pd.read_csv(source / "corridors/params_compare.csv")
 fig, axes = couple()
 for ax, k, title, xlim in zip(
     axes,
-    ["v0_car", "T_car"],
-    ["Desired speed (m/s)", "Time headway (s)"],
-    [(7.5, 15), (1.23, 1.76)],
+    ["v0_car", "s0_car"],
+    ["Desired speed (m/s)", "Minimum bumper gap (m)"],
+    [(7.5, 15), (0.56, 3.68)],
 ):
     for i, (group, col) in enumerate([("pNEUMA", navy), ("Songdo", teal)]):
         mask = df.dataset == group
         vals = df.loc[mask, k].to_numpy()
         ax.hlines(i, min(vals), max(vals), color=col, lw=2)
-        ax.scatter(vals, np.full(3, i), s=48, c=col, zorder=3)
+        rows = np.full(3, i, dtype=float)
+        if k == "s0_car" and group == "pNEUMA":
+            rows += [0, 0.045, -0.045]
+        ax.scatter(vals, rows, s=48, c=col, zorder=3)
         for j, (_, row) in enumerate(df[mask].iterrows()):
             text = row.label if group == "pNEUMA" else row.site
             if k == "v0_car" and group == "pNEUMA":
                 shifts = [(-3, 10), (7, 10), (0, -19)]
                 off = shifts[j]
+            elif k == "s0_car" and group == "pNEUMA":
+                off = [(0, 10), (-1, 10), (-1, -18)][j]
             else:
                 off = (0, 10)
             ax.annotate(
                 text,
-                (row[k], i),
+                (row[k], rows[j]),
                 xytext=off,
                 textcoords="offset points",
                 ha="center",
@@ -180,7 +185,7 @@ for ax, k, title, xlim in zip(
     ax.spines["left"].set_visible(False)
     ax.tick_params(axis="y", length=0)
     ax.grid(axis="x", color="#DCE4E7", lw=0.65)
-save(fig, "car_parameters.png")
+save(fig, "car_desired_speed_minimum_gap.png")
 tr = np.load(source / "platoon/trajectories.npz")
 fig, axes = couple()
 for i, title, ylab in [
