@@ -1,6 +1,6 @@
 # Vehicle interactions in lane-free traffic
 
-**Atmadip Goswami · CE 299 · University of California, Berkeley · Fall 2026**
+**CE 299 · University of California, Berkeley · Fall 2026**
 
 How well does the Intelligent Agent Model (IAM) reproduce observed vehicle spacing? How do driver parameters affect a mixed stream, and how does a follower recover from a disturbance? This repository accompanies the December 8 edition of the talk (24 main slides and a left-turn Q&A). [Presentation PDF](ppts/finals/11_29.pdf) · [Turning video](experiments/traffic_edge_in_response_tf0.3_60s.mp4)
 
