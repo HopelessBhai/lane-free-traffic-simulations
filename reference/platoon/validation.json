@@ -1,0 +1,241 @@
+{
+  "equilibrium_gap_m": 13.79420900572487,
+  "K_per_s": 0.054461695254882474,
+  "fv_per_s": -0.5169186028245785,
+  "fdelta_per_s": 0.32846296836099076,
+  "fs_per_s2": 0.23811656632480493,
+  "roots_per_s": [
+    {
+      "real": -0.4226907855927846,
+      "imag": 0.24382179168351534
+    },
+    {
+      "real": -0.4226907855927846,
+      "imag": -0.24382179168351534
+    }
+  ],
+  "static_checks": {
+    "1": {
+      "force_residual_mps2": 1.6653345369377348e-16,
+      "max_jacobian_error": 3.78578279836006e-11
+    },
+    "5": {
+      "force_residual_mps2": 1.0547118733938987e-15,
+      "max_jacobian_error": 1.1571490987627442e-10
+    }
+  },
+  "refinement": {
+    "pair": {
+      "dt_vs_half_dt_gap_m": 1.8459900275047403e-11,
+      "dt_vs_half_dt_speed_mps": 1.752820111278197e-11,
+      "RK4_step_error_ratios": [
+        16.21216848673947,
+        16.136549468520034
+      ],
+      "nonlinear_linear_error_ratios_full_to_half_amplitude": [
+        3.9936064779083815,
+        3.9958835550541654
+      ]
+    },
+    "lateral": {
+      "dt_vs_half_dt_gap_m": 2.9739766205238993e-11,
+      "dt_vs_half_dt_speed_mps": 1.3310241797626077e-11,
+      "nonlinear_linear_error_ratios_full_to_half_amplitude": [
+        4.026252625947119,
+        4.018483885099985
+      ]
+    },
+    "combined": {
+      "dt_vs_half_dt_gap_m": 3.363354039720434e-11,
+      "dt_vs_half_dt_speed_mps": 1.0040857034709916e-11,
+      "nonlinear_linear_error_ratios_full_to_half_amplitude": [
+        4.026337980966921,
+        4.008444580747772
+      ]
+    },
+    "platoon": {
+      "dt_vs_half_dt_gap_m": 9.605471973372914e-11,
+      "dt_vs_half_dt_speed_mps": 3.4718894426077895e-11
+    }
+  },
+  "lateral_spacing": {
+    "affine_shift_m": 0.02999796900958552,
+    "exact_shift_m": 0.030509078593823347,
+    "quadratic_remainder_ratio": 4.02633516672382
+  },
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "equilibrium",
+      "followers": 1,
+      "max_final_gap_error_m": 0.0,
+      "max_final_speed_error_mps": 0.0,
+      "max_linear_gap_error_m": 0.0,
+      "max_linear_speed_error_mps": 0.0,
+      "min_IDM_CAH_margin_mps2": 0.2723084762744121,
+      "max_pre_event_gap_error_m": 0.0,
+      "max_pre_event_speed_error_mps": 0.0
+    },
+    {
+      "case": "pair",
+      "followers": 1,
+      "max_final_gap_error_m": 7.105427357601002e-15,
+      "max_final_speed_error_mps": 1.4210854715202004e-14,
+      "max_linear_gap_error_m": 0.00013210504925068207,
+      "max_linear_speed_error_mps": 6.386620034617985e-05,
+      "min_IDM_CAH_margin_mps2": 0.2565147695513298,
+      "max_pre_event_gap_error_m": 0.0,
+      "max_pre_event_speed_error_mps": 0.0
+    },
+    {
+      "case": "lateral",
+      "followers": 1,
+      "max_final_gap_error_m": 4.085620730620576e-14,
+      "max_final_speed_error_mps": 1.7763568394002505e-15,
+      "max_linear_gap_error_m": 0.0005128114189963014,
+      "max_linear_speed_error_mps": 8.268175560617857e-05,
+      "min_IDM_CAH_margin_mps2": 0.2723084762744121,
+      "max_pre_event_gap_error_m": 0.0,
+      "max_pre_event_speed_error_mps": 0.0
+    },
+    {
+      "case": "combined",
+      "followers": 1,
+      "max_final_gap_error_m": 0.0,
+      "max_final_speed_error_mps": 1.3322676295501878e-14,
+      "max_linear_gap_error_m": 0.0005112749947771313,
+      "max_linear_speed_error_mps": 0.00015723597748362392,
+      "min_IDM_CAH_margin_mps2": 0.2565147695513298,
+      "max_pre_event_gap_error_m": 0.0,
+      "max_pre_event_speed_error_mps": 0.0
+    },
+    {
+      "case": "platoon",
+      "followers": 5,
+      "max_final_gap_error_m": 2.3145929617385264e-12,
+      "max_final_speed_error_mps": 1.2825296380469808e-12,
+      "max_linear_gap_error_m": 0.00013210504925069248,
+      "max_linear_speed_error_mps": 6.386620034617985e-05,
+      "min_IDM_CAH_margin_mps2": 0.2559263857274067,
+      "max_pre_event_gap_error_m": 0.0,
+      "max_pre_event_speed_error_mps": 0.0
+    }
+  ],
+  "regime_audits": {
+    "equilibrium": {
+      "minimum_margins": {
+        "speed_above_zero_mps": 5.0,
+        "below_desired_speed_mps": 6.0,
+        "gap_above_push_gate_m": 11.79420900572487,
+        "gap_above_kernel_floor_m": 13.29420900572487,
+        "edge_body_clearance_m": 1.9500000000000004,
+        "equilibrium_available_accel_mps2": 1.6423148418049538,
+        "overlap_margin_m": 1.8,
+        "positive_dynamic_gap_m": 7.5,
+        "IDM_minus_CAH_mps2": 0.2723084762744121,
+        "interaction_cap_margin_mps2": 7.357685158195046,
+        "total_acceleration_limit_margin_mps2": 9.0
+      },
+      "max_reduced_force_error": 5.551115123125783e-17,
+      "evaluations": 9001
+    },
+    "pair": {
+      "minimum_margins": {
+        "speed_above_zero_mps": 4.999544897228239,
+        "below_desired_speed_mps": 5.95,
+        "gap_above_push_gate_m": 11.791899058578206,
+        "gap_above_kernel_floor_m": 13.291899058578206,
+        "edge_body_clearance_m": 1.9500000000000004,
+        "equilibrium_available_accel_mps2": 1.6423148418049538,
+        "overlap_margin_m": 1.8,
+        "positive_dynamic_gap_m": 7.49874851915729,
+        "IDM_minus_CAH_mps2": 0.2565147695513298,
+        "interaction_cap_margin_mps2": 7.3452681215795925,
+        "total_acceleration_limit_margin_mps2": 8.98139324297533
+      },
+      "max_reduced_force_error": 9.992007221626409e-16,
+      "evaluations": 9001
+    },
+    "lateral": {
+      "minimum_margins": {
+        "speed_above_zero_mps": 4.994008023141138,
+        "below_desired_speed_mps": 5.999974763828835,
+        "gap_above_push_gate_m": 11.79420900572487,
+        "gap_above_kernel_floor_m": 13.29420900572487,
+        "edge_body_clearance_m": 1.9300000000000004,
+        "equilibrium_available_accel_mps2": 1.6350741552889803,
+        "overlap_margin_m": 1.78,
+        "positive_dynamic_gap_m": 7.483531039584799,
+        "IDM_minus_CAH_mps2": 0.2723084762744121,
+        "interaction_cap_margin_mps2": 7.357685158195046,
+        "total_acceleration_limit_margin_mps2": 8.992759313484026
+      },
+      "max_reduced_force_error": 9.43689570931383e-16,
+      "evaluations": 9001
+    },
+    "combined": {
+      "minimum_margins": {
+        "speed_above_zero_mps": 4.998700646160881,
+        "below_desired_speed_mps": 5.95,
+        "gap_above_push_gate_m": 11.79420900572487,
+        "gap_above_kernel_floor_m": 13.29420900572487,
+        "edge_body_clearance_m": 1.9300000000000004,
+        "equilibrium_available_accel_mps2": 1.6350741552889803,
+        "overlap_margin_m": 1.78,
+        "positive_dynamic_gap_m": 7.496427199022522,
+        "IDM_minus_CAH_mps2": 0.2565147695513298,
+        "interaction_cap_margin_mps2": 7.3452681215795925,
+        "total_acceleration_limit_margin_mps2": 8.974080149594197
+      },
+      "max_reduced_force_error": 9.43689570931383e-16,
+      "evaluations": 9001
+    },
+    "platoon": {
+      "minimum_margins": {
+        "speed_above_zero_mps": 4.999544897228239,
+        "below_desired_speed_mps": 5.95,
+        "gap_above_push_gate_m": 11.791899058578206,
+        "gap_above_kernel_floor_m": 13.291899058578206,
+        "edge_body_clearance_m": 1.9500000000000004,
+        "equilibrium_available_accel_mps2": 1.6423148418049538,
+        "overlap_margin_m": 1.8,
+        "positive_dynamic_gap_m": 7.4375,
+        "IDM_minus_CAH_mps2": 0.2559263857274067,
+        "interaction_cap_margin_mps2": 7.3452681215795925,
+        "total_acceleration_limit_margin_mps2": 8.98139324297533,
+        "leader_selection_margin_mps2": 1.3243192650625848
+      },
+      "max_reduced_force_error": 2.55351295663786e-15,
+      "evaluations": 9001
+    }
+  },
+  "parameters": {
+    "a": 2.0,
+    "b": 2.0,
+    "T": 1.5,
+    "s0": 5.0,
+    "v0": 11.0,
+    "ve": 5.0,
+    "length": 4.5,
+    "width": 1.8,
+    "road_width": 9.3,
+    "edge_strength": 8.0,
+    "edge_decay": 0.75,
+    "edge_vref": 11.0,
+    "lateral_decay": 0.2,
+    "yref": 1.8,
+    "gap_perturbation": 0.1,
+    "speed_perturbation": 0.05,
+    "lateral_displacement": 0.02,
+    "perturbation_time": 10.0,
+    "duration": 90.0,
+    "dt": 0.04,
+    "followers": 5
+  },
+  "scope": "Prescribed speed front vehicle; held lateral positions; full production ACC and edge kernels; actual predecessor accelerations at every RK stage; minimum across all upstream vehicles; gaps >2m; RK4 continuous-time experiment.",
+  "command": "uv run python stability_analysis/platoon/run.py",
+  "sha256": {
+    "stability_analysis/platoon/run.py": "66a5cc4943e9312c3771b68ce285507a4fff98bc44ecd79de03efa43316d34ba",
+    "iam/models/numpy_forces.py": "d6d711523084b8c2442c8cf80e9a8e8a294cfe15e1f3165b06ce65c2ed8f1416"
+  }
+}
