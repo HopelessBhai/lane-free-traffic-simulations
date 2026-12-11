@@ -20,7 +20,7 @@ def overlap_counts(parameter, vehicle_class, baseline):
             ):
                 x = round((float(r["factor"]) - 1) * 100)
                 assert (
-                    abs(base * (1 + x / 100) - float(r[f"{parameter}_{vehicle_class}"]))
+                    abs(baseline * (1 + x / 100) - float(r[f"{parameter}_{vehicle_class}"]))
                     < 1e-8
                 )
                 seed = int(r["seed"])
